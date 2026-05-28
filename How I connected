@@ -1,0 +1,8 @@
+How I connected
+
+I deliberately kept the first connection as simple as possible.
+
+I did not install the big official Stripe software library yet.
+I used WordPress's own tool (wp_remote_get) to talk to Stripe's web address directly.
+I stored the secret key safely in wp-config.php (a protected settings file), never inside the plugin code.
+I tested it through a small admin only shortcode that prints the result on a page.
