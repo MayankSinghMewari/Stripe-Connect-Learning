@@ -1,0 +1,33 @@
+Challenge
+1. Confusing account "configurations"
+
+What happened
+Accounts showed labels like "Merchant, recipient" vs "Customer, merchant"
+
+How we solved it
+Figured out a venue must be both "merchant" (can take payments) and "recipient" (can receive transfers) to support both money paths.
+
+2. Which account type to use?
+
+What happened
+Standard vs Express vs Custom not obvious
+
+How we solved it
+existing Stripe account" option, which only Standard supports.
+
+3. Local testing won't work for some flows
+
+What happened
+Stripe needs a real public web address to send users back to
+
+How we solved it
+Noted we'll need a staging URL (not localhost) when we build the sign-up flow.
+
+-> Lessons learned
+
+Start in the sandbox, always. Real keys don't touch the code until everything works with fake money.
+Let the design guide technical choices. The account-type decision was hidden inside the wireframe the whole time.
+The dashboard can lie; the API tells the truth. When the UI looked stuck, a direct API call gave us the real state.
+Reuse patterns you already trust. Copying the Salesforce/Google setup style (keys in wp-config.php, admin-only test shortcode) saved time and reduced risk.
+Keep the first test tiny. "Just list the accounts" proved the connection without any risk or complexity.
+Both flags must be green. An account isn't usable until charges_enabled AND payouts_enabled are both true.
